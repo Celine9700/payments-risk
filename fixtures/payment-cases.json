@@ -1,0 +1,156 @@
+{
+  "currency": "CAD",
+  "scale": 2,
+  "policy_version": "classroom-v1",
+  "payment": {
+    "amount_minor": 12500,
+    "creator": "C7",
+    "approvers": [
+      "A",
+      "A",
+      "B"
+    ],
+    "expected_authorizations": 2,
+    "provider_events": [
+      "accepted",
+      "timeout",
+      "settled",
+      "settled",
+      "returned",
+      "returned"
+    ],
+    "expected_balance_effects": [
+      0,
+      0,
+      12500,
+      12500,
+      0,
+      0
+    ],
+    "expected_postings": 2
+  },
+  "weights_pct": [
+    30,
+    25,
+    20,
+    15,
+    10
+  ],
+  "scores": [
+    {
+      "name": "normal",
+      "bands": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fresh": true,
+      "redemption_ok": true,
+      "score": 0,
+      "action": "review"
+    },
+    {
+      "name": "stress",
+      "bands": [
+        2,
+        1,
+        0,
+        1,
+        2
+      ],
+      "fresh": true,
+      "redemption_ok": true,
+      "score": 60,
+      "action": "review"
+    },
+    {
+      "name": "stale",
+      "bands": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "fresh": false,
+      "redemption_ok": true,
+      "score": null,
+      "action": "hold"
+    },
+    {
+      "name": "redemption failed",
+      "bands": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "fresh": true,
+      "redemption_ok": false,
+      "score": 20,
+      "action": "pause"
+    },
+    {
+      "name": "both",
+      "bands": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "fresh": false,
+      "redemption_ok": false,
+      "score": null,
+      "action": "pause"
+    }
+  ],
+  "liquidity": {
+    "balance_minor": 1000000,
+    "available_minor_by_day": {
+      "1": 180000,
+      "7": 260000,
+      "30": 420000
+    },
+    "withdrawal_pct": [
+      10,
+      25,
+      40
+    ],
+    "expected_shortfalls": {
+      "1": [
+        0,
+        70000,
+        220000
+      ],
+      "7": [
+        0,
+        0,
+        140000
+      ],
+      "30": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "costs_cad": {
+    "years": 3,
+    "annual_volume": 80000,
+    "conventional": [
+      240000,
+      105000,
+      90
+    ],
+    "managed": [
+      90000,
+      180000,
+      85
+    ],
+    "expected_difference": 63000
+  }
+}

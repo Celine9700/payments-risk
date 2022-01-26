@@ -1,0 +1,13 @@
+{
+  "note": "Synthetic cash roll for one third-party stablecoin position. Days without flows are omitted. Closing cash at days 1, 7 and 30 must equal available_minor_by_day in payment-cases.json.",
+  "product": "third-party stablecoin",
+  "currency": "CAD",
+  "opening_minor": 150000,
+  "days": [
+    {"day": 1, "issuer_redemptions_minor": 30000, "market_sales_minor": 0, "outflows_minor": 0, "closing_minor": 180000},
+    {"day": 3, "issuer_redemptions_minor": 50000, "market_sales_minor": 0, "outflows_minor": 0, "closing_minor": 230000},
+    {"day": 5, "issuer_redemptions_minor": 0, "market_sales_minor": 40000, "outflows_minor": 10000, "closing_minor": 260000},
+    {"day": 14, "issuer_redemptions_minor": 100000, "market_sales_minor": 0, "outflows_minor": 0, "closing_minor": 360000},
+    {"day": 21, "issuer_redemptions_minor": 60000, "market_sales_minor": 20000, "outflows_minor": 20000, "closing_minor": 420000}
+  ]
+}

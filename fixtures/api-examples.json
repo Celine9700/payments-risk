@@ -1,0 +1,31 @@
+{
+  "note": "Frozen /v1 examples. body is the exact request text; status and code are what the API must answer.",
+  "payments": [
+    {"name": "valid", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"amount_minor\":12500}", "status": 201},
+    {"name": "largest amount", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"amount_minor\":9223372036854775807}", "status": 201},
+    {"name": "zero", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"amount_minor\":0}", "status": 400, "code": "invalid_amount"},
+    {"name": "negative", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"amount_minor\":-1}", "status": 400, "code": "invalid_amount"},
+    {"name": "overflow", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"amount_minor\":9223372036854775808}", "status": 400, "code": "invalid_request"},
+    {"name": "fraction", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"amount_minor\":125.5}", "status": 400, "code": "invalid_request"},
+    {"name": "whole number written as a fraction", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"amount_minor\":125.0}", "status": 400, "code": "invalid_request"},
+    {"name": "exponent", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"amount_minor\":1e3}", "status": 400, "code": "invalid_request"},
+    {"name": "amount as text", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"amount_minor\":\"125\"}", "status": 400, "code": "invalid_request"},
+    {"name": "null amount", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"amount_minor\":null}", "status": 400, "code": "invalid_request"},
+    {"name": "unknown currency", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"XYZ\",\"amount_minor\":12500}", "status": 400, "code": "invalid_amount"},
+    {"name": "unknown field", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"amount_minor\":12500,\"creator\":\"A\"}", "status": 400, "code": "invalid_request"},
+    {"name": "field in another case", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"AMOUNT_MINOR\":12500}", "status": 400, "code": "invalid_request"},
+    {"name": "repeated field", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"amount_minor\":1,\"amount_minor\":12500}", "status": 400, "code": "invalid_request"},
+    {"name": "missing payee", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"currency\":\"CAD\",\"amount_minor\":12500}", "status": 400, "code": "invalid_request"},
+    {"name": "markup in a name", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"<b>M2</b>\",\"currency\":\"CAD\",\"amount_minor\":12500}", "status": 400, "code": "invalid_request"},
+    {"name": "customer pays itself", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"C7\",\"currency\":\"CAD\",\"amount_minor\":12500}", "status": 400, "code": "invalid_request"},
+    {"name": "another institution", "body": "{\"institution\":\"bank-b\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"amount_minor\":12500}", "status": 403, "code": "forbidden"},
+    {"name": "trailing data", "body": "{\"institution\":\"bank-a\",\"customer\":\"C7\",\"payee\":\"M2\",\"currency\":\"CAD\",\"amount_minor\":12500}{}", "status": 400, "code": "invalid_request"},
+    {"name": "not an object", "body": "[]", "status": 400, "code": "invalid_request"}
+  ],
+  "events": [
+    {"name": "valid shape, unknown payment", "body": "{\"event_id\":\"evt-1\",\"provider_key\":\"no-such-payment\",\"type\":\"settled\",\"currency\":\"CAD\",\"amount_minor\":12500}", "status": 200},
+    {"name": "unknown type", "body": "{\"event_id\":\"evt-2\",\"provider_key\":\"k\",\"type\":\"paid\",\"currency\":\"CAD\",\"amount_minor\":12500}", "status": 400, "code": "invalid_event"},
+    {"name": "zero", "body": "{\"event_id\":\"evt-3\",\"provider_key\":\"k\",\"type\":\"settled\",\"currency\":\"CAD\",\"amount_minor\":0}", "status": 400, "code": "invalid_event"},
+    {"name": "no event id", "body": "{\"provider_key\":\"k\",\"type\":\"settled\",\"currency\":\"CAD\",\"amount_minor\":12500}", "status": 400, "code": "invalid_event"}
+  ]
+}

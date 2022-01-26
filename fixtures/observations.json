@@ -1,0 +1,40 @@
+{
+  "note": "Synthetic raw observations. Each scenario must reproduce the bands, score and action of the same name in payment-cases.json.",
+  "scenarios": [
+    {"name": "normal", "observations": [
+      {"metric": "liquidity_depth_bps", "value": 45000, "source": "fictional venue book", "age_seconds": 40},
+      {"metric": "price_deviation_bps", "value": 4, "source": "fictional price feed", "age_seconds": 20},
+      {"metric": "redemption_delay_hours", "value": 4, "source": "fictional issuer desk", "age_seconds": 900},
+      {"metric": "top_holder_bps", "value": 1200, "source": "fictional holder report", "age_seconds": 40000},
+      {"metric": "supply_change_24h_bps", "value": 30, "source": "fictional supply report", "age_seconds": 600},
+      {"metric": "redemption_open", "value": 1, "source": "fictional issuer desk", "age_seconds": 900}]},
+    {"name": "stress", "observations": [
+      {"metric": "liquidity_depth_bps", "value": 8000, "source": "fictional venue book", "age_seconds": 40},
+      {"metric": "price_deviation_bps", "value": 60, "source": "fictional price feed", "age_seconds": 20},
+      {"metric": "redemption_delay_hours", "value": 12, "source": "fictional issuer desk", "age_seconds": 900},
+      {"metric": "top_holder_bps", "value": 3100, "source": "fictional holder report", "age_seconds": 40000},
+      {"metric": "supply_change_24h_bps", "value": 1400, "source": "fictional supply report", "age_seconds": 600},
+      {"metric": "redemption_open", "value": 1, "source": "fictional issuer desk", "age_seconds": 900}]},
+    {"name": "stale", "observations": [
+      {"metric": "liquidity_depth_bps", "value": 45000, "source": "fictional venue book", "age_seconds": 40},
+      {"metric": "price_deviation_bps", "value": 40, "source": "fictional price feed", "age_seconds": 7200},
+      {"metric": "redemption_delay_hours", "value": 4, "source": "fictional issuer desk", "age_seconds": 900},
+      {"metric": "top_holder_bps", "value": 1200, "source": "fictional holder report", "age_seconds": 40000},
+      {"metric": "supply_change_24h_bps", "value": 350, "source": "fictional supply report", "age_seconds": 600},
+      {"metric": "redemption_open", "value": 1, "source": "fictional issuer desk", "age_seconds": 900}]},
+    {"name": "redemption failed", "observations": [
+      {"metric": "liquidity_depth_bps", "value": 45000, "source": "fictional venue book", "age_seconds": 40},
+      {"metric": "price_deviation_bps", "value": 10, "source": "fictional price feed", "age_seconds": 20},
+      {"metric": "redemption_delay_hours", "value": 96, "source": "fictional issuer desk", "age_seconds": 900},
+      {"metric": "top_holder_bps", "value": 1200, "source": "fictional holder report", "age_seconds": 40000},
+      {"metric": "supply_change_24h_bps", "value": 30, "source": "fictional supply report", "age_seconds": 600},
+      {"metric": "redemption_open", "value": 0, "source": "fictional issuer desk", "age_seconds": 900}]},
+    {"name": "both", "observations": [
+      {"metric": "liquidity_depth_bps", "value": 45000, "source": "fictional venue book", "age_seconds": 7200},
+      {"metric": "price_deviation_bps", "value": 10, "source": "fictional price feed", "age_seconds": 7200},
+      {"metric": "redemption_delay_hours", "value": 96, "source": "fictional issuer desk", "age_seconds": 900},
+      {"metric": "top_holder_bps", "value": 1200, "source": "fictional holder report", "age_seconds": 40000},
+      {"metric": "supply_change_24h_bps", "value": 30, "source": "fictional supply report", "age_seconds": 600},
+      {"metric": "redemption_open", "value": 0, "source": "fictional issuer desk", "age_seconds": 900}]}
+  ]
+}

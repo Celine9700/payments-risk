@@ -1,0 +1,12 @@
+{
+  "version": "classroom-v1",
+  "note": "Fictional classroom thresholds. Not a solvency or investment determination.",
+  "metrics": [
+    {"name": "liquidity_depth_bps", "label": "Executable depth, share of pilot balance", "weight_pct": 30, "lower_is_worse": true, "band1_at": 20000, "band2_at": 10000, "max_age_seconds": 300},
+    {"name": "price_deviation_bps", "label": "Absolute deviation from par", "weight_pct": 25, "lower_is_worse": false, "band1_at": 25, "band2_at": 100, "max_age_seconds": 300},
+    {"name": "redemption_delay_hours", "label": "Issuer redemption delay", "weight_pct": 20, "lower_is_worse": false, "band1_at": 24, "band2_at": 72, "max_age_seconds": 3600},
+    {"name": "top_holder_bps", "label": "Largest holder share of supply", "weight_pct": 15, "lower_is_worse": false, "band1_at": 2500, "band2_at": 5000, "max_age_seconds": 86400},
+    {"name": "supply_change_24h_bps", "label": "Absolute 24-hour supply change", "weight_pct": 10, "lower_is_worse": false, "band1_at": 200, "band2_at": 1000, "max_age_seconds": 3600}
+  ],
+  "redemption_gate": {"name": "redemption_open", "label": "Issuer redemptions open (1) or closed (0)", "max_age_seconds": 3600}
+}
