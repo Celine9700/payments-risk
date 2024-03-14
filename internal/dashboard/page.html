@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} · Fictional stablecoin pilot</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<nav><a href="/">Overview</a> <a href="/risk">Scenario replay</a></nav>
+<p class="note">Fictional classroom data. Read-only. Page built {{.Now}}.</p>
+</header>
+<main>
+<h1>{{.Title}}</h1>
+
+{{with .Control}}
+<section>
+<h2>Pilot switch</h2>
+<p>{{if .Paused}}<span class="badge critical">✕ Paused</span> New submissions are blocked. Status checks, reconciliation and returns continue.
+{{else}}<span class="badge plain">Running</span>{{end}}</p>
+<p>Last change: {{.Reason}} <span class="note">({{.Actor}}, {{.At}})</span></p>
+</section>
+{{end}}
+
+{{with .Decision}}
+<section>
+<h2>Current risk decision</h2>
+{{template "decision" .}}
+</section>
+{{end}}
+
+{{if .Replays}}
+<p>Each scenario is replayed from raw observations against the policy, as if observed now.</p>
+{{range .Replays}}
+<section>
+<h2>{{.Name}}</h2>
+{{template "decision" .Decision}}
+</section>
+{{end}}
+{{end}}
+
+{{with .Study}}
+<section>
+<h2>Withdrawal stress on {{money .Reference.Currency .Reference.Liquidity.BalanceMinor}} of {{.Cash.Product}}</h2>
+<p>Requests met from usable cash and requests left unmet. The number at a bar's tip is the unmet amount.</p>
+<p class="legend"><span><svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" rx="2" class="met"/></svg> Met</span>
+<span><svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" rx="2" class="unmet"/></svg> Unmet</span>
+<span><svg width="20" height="12" aria-hidden="true"><path d="M0 6H20" class="cash"/></svg> Usable cash</span></p>
+{{range $.Panels}}
+<svg class="chart" viewBox="0 0 700 160" role="group" aria-label="{{.Title}} withdrawal stress">
+<text x="0" y="16" class="strong">{{.Title}}</text>
+<path d="M90 38V134" class="axis"/>
+{{range .Bars}}
+<g class="bar" tabindex="0" role="img" aria-label="{{.Readout}}">
+<rect x="0" y="{{.HitY}}" width="700" height="30" class="hit"/>
+<text x="80" y="{{.TextY}}" text-anchor="end" class="muted">{{.Label}}</text>
+<rect x="90" y="{{.Y}}" width="{{.MetWidth}}" height="18" class="met"/>
+{{if .Unmet}}<path d="{{.Unmet}}" class="unmet"/><text x="{{.TipX}}" y="{{.TextY}}">{{.TipLabel}}</text>{{end}}
+<text x="90" y="154" class="readout">{{.Readout}}</text>
+</g>
+{{end}}
+<path d="M{{.CashX}} 30V134" class="cash"/>
+<text x="{{.CashX}}" y="24" text-anchor="middle" class="muted">{{.CashLabel}}</text>
+</svg>
+{{end}}
+<div class="scroll"><table>
+<thead><tr><th>Day</th><th>Withdrawal</th><th>Demand, minor units</th><th>Usable cash</th><th>Unmet</th></tr></thead>
+<tbody>{{range .Gaps}}<tr><td>{{.Day}}</td><td>{{.Pct}}%</td><td>{{.Demand.RatString}}</td><td>{{.Cash}}</td><td>{{.Shortfall.RatString}}</td></tr>{{end}}</tbody>
+</table></div>
+</section>
+<section>
+<h2>Daily cash roll</h2>
+<p>Closing cash equals opening cash plus settled redemptions and sales, less outflows. All amounts are minor units.</p>
+<div class="scroll"><table>
+<thead><tr><th>Day</th><th>Opening</th><th>Issuer redemptions</th><th>Market sales</th><th>Outflows</th><th>Closing</th></tr></thead>
+<tbody>{{range .Cash.Days}}<tr><td>{{.Day}}</td><td>{{.Opening}}</td><td>{{.IssuerRedemptions}}</td><td>{{.MarketSales}}</td><td>{{.Outflows}}</td><td>{{.Closing}}</td></tr>{{end}}</tbody>
+</table></div>
+</section>
+<section>
+<h2>Cost over {{.Reference.Costs.Years}} years at {{.Reference.Costs.AnnualVolume}} instructions a year</h2>
+<div class="scroll"><table>
+<thead><tr><th>Option</th><th>Cost</th></tr></thead>
+<tbody><tr><td>Conventional integration</td><td>{{money "CAD" .Conventional}}</td></tr><tr><td>Managed tokenization service</td><td>{{money "CAD" .Managed}}</td></tr></tbody>
+</table></div>
+</section>
+{{end}}
+
+{{range .Tables}}
+<section>
+<h2>{{.Title}}</h2>
+{{if .Rows}}<div class="scroll"><table>
+<thead><tr>{{range .Cols}}<th>{{.}}</th>{{end}}</tr></thead>
+<tbody>{{range .Rows}}<tr>{{range .}}<td>{{if .Href}}<a href="{{.Href}}">{{.Text}}</a>{{else}}{{.Text}}{{end}}</td>{{end}}</tr>{{end}}</tbody>
+</table></div>{{else}}<p class="note">None.</p>{{end}}
+</section>
+{{end}}
+</main>
+</body>
+</html>
+{{define "decision"}}
+{{$tone := tone .}}
+<p><span class="badge {{$tone}}">{{if eq $tone "good"}}✓{{else if eq $tone "critical"}}✕{{else}}!{{end}} {{.Action}}</span>
+Score {{.ScoreText}}. Policy {{.Policy}}.</p>
+{{if .Reasons}}<ul>{{range .Reasons}}<li>{{.}}</li>{{end}}</ul>{{end}}
+<div class="scroll"><table>
+<thead><tr><th>Metric</th><th>Value</th><th>Band</th><th>Source</th><th>Age</th><th>Fresh</th></tr></thead>
+<tbody>{{range .Readings}}<tr><td>{{.Label}}</td><td>{{.Value}}</td><td>{{if .Band}}{{.Band}}{{else}}-{{end}}</td><td>{{.Source}}</td><td>{{.Age}}</td><td>{{if .Fresh}}yes{{else}}no{{end}}</td></tr>{{end}}</tbody>
+</table></div>
+{{end}}

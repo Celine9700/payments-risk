@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light dark;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --muted: #666666; --line: #e7e7e7;
+  --met: #257de0; --unmet: #f47230; --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --muted: #9c9c9c; --line: #303030;
+    --met: #338ced; --unmet: #e76624;
+  }
+}
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+header, main { max-width: 1100px; margin: 0 auto; padding: 16px 20px; }
+nav a { margin-right: 16px; }
+a { color: inherit; }
+h1 { font-size: 24px; margin: 0 0 16px; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+p { margin: 0 0 8px; }
+.note { color: var(--muted); font-size: 13px; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 4px; border: 2px solid var(--line); font-weight: 600; margin-right: 8px; }
+.good { border-color: var(--good); } .warning { border-color: var(--warning); } .critical { border-color: var(--critical); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 5px 14px 5px 0; border-bottom: 1px solid var(--line); white-space: pre-wrap; max-width: 420px; overflow-wrap: anywhere; min-width: 60px; }
+th { color: var(--muted); font-weight: 500; white-space: nowrap; overflow-wrap: normal; }
+.legend span { margin-right: 16px; } .legend svg { vertical-align: -1px; }
+.chart { display: block; width: 100%; max-width: 760px; margin: 8px 0 12px; }
+.chart text { font-size: 12px; fill: var(--ink); } .chart .muted { fill: var(--muted); } .chart .strong { font-weight: 600; }
+.met { fill: var(--met); } .unmet { fill: var(--unmet); } .hit { fill: transparent; }
+.axis { stroke: var(--line); } .cash { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.chart .readout { visibility: hidden; }
+.bar:hover .readout, .bar:focus .readout { visibility: visible; }
+.bar:hover .met, .bar:hover .unmet, .bar:focus .met, .bar:focus .unmet { opacity: .8; }
+.bar:focus { outline: none; } .bar:focus .hit { stroke: var(--muted); }
