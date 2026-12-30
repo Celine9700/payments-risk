@@ -86,3 +86,7 @@ Last run: `make test` from a copy of the source tree without build output, WSL2 
 - Only full returns are supported. A return with another amount opens an exception.
 - A provider call already in flight when the pilot is paused is not recalled.
 - One currency (CAD) is enabled. The policy is a classroom exercise, not a solvency or investment determination.
+
+## License
+
+The original code, documentation and fictional payment examples are licensed under [Apache 2.0](LICENSE).
